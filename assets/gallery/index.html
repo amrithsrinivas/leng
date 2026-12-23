@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leng — Tactile interfaces</title>
+<meta name="description" content="A hands-on collection of digital instruments, physical controls and interactive experiments.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="experiments.css">
+<script defer src="main.js"></script>
+<script defer src="experiments.js"></script>
+<link rel="stylesheet" href="instruments.css">
+<script defer src="instruments.js"></script>
+</head>
+<body>
+<header class="wrap">
+ <a class="logo" href="#top" aria-label="Leng home"><img src="mark.svg" width="42" height="36" alt="">leng</a>
+ <nav><a href="#components">Components</a><a href="#playground">Playground</a></nav>
+ <button id="theme" aria-label="Dark theme" role="switch" aria-checked="false"><span data-i="sun"></span><b></b><span data-i="moon"></span></button>
+</header>
+<main id="top">
+ <section class="wrap hero">
+  <div class="intro">
+   <h1>Tactile<br>interfaces<span>.</span></h1>
+   <p>A collection of interactive UI components inspired by the feel of physical hardware.</p>
+   <a class="explore" href="#components"><span data-i="grid"></span>Explore components</a>
+  </div>
+  <div class="heroStage">
+   <div class="field"></div>
+   <div class="machine" data-finish="orange" role="group" aria-label="Focus timer">
+    <div class="timer">
+     <div class="glass">
+      <div class="status"><b><i></i><span id="mode">FOCUS</span></b><span id="run">READY</span></div>
+      <svg id="digits" viewBox="0 0 337 99" role="img" aria-label="25 minutes"></svg>
+      <div class="tickbar"></div>
+     </div>
+     <div class="keyslot">
+      <button id="start" aria-label="Start timer" data-i="play"></button>
+      <button id="reset" aria-label="Reset timer" data-i="reset"></button>
+     </div>
+     <div class="holes"></div>
+     <div class="adjust"><div class="grip"><div class="brushed"></div><b></b></div><input type="range" title="Drag to change minutes" aria-label="Timer duration in minutes" min="1" max="60" value="25"></div>
+     <i class="less"></i><i class="more"></i>
+    </div>
+   </div>
+   <div class="swatches" role="group" aria-label="Timer finish">
+    <button aria-label="Orange" aria-pressed="true" style="--c:#ff5523"></button>
+    <button aria-label="Silver" aria-pressed="false" style="--c:#d4d6d7"></button>
+    <button aria-label="Graphite" aria-pressed="false" style="--c:#343539"></button>
+   </div>
+  </div>
+ </section>
+ <section class="wrap block" id="components">
+  <div class="heading"><h2>Components</h2>
+   <div class="filters" role="group" aria-label="Filter components"><button aria-pressed="true">All</button><button aria-pressed="false">Controls</button><button aria-pressed="false">Displays</button><button aria-pressed="false">Pickers</button></div>
+  </div>
+  <div id="gallery"></div>
+ </section>
+ <section id="playground" class="block wrap">
+   <div class="heading"><h2>Playground</h2>
+    <div id="banks" class="filters" role="group" aria-label="Playground collections">
+     <button>Create</button><button>Explore</button><button>Originals</button>
+    </div>
+   </div>
+   <div class="lab">
+    <div class="lablist"><div id="labtabs" role="group" aria-label="Experiments"></div><p id="instructions" aria-live="polite"></p></div>
+    <div class="labstage"><div id="examples"><div class="experiment" ><div class="instrument" id="fl26">
+ <div class="flbody">
+  <section class="object" aria-label="Shape and view">
+   <div class="stage">
+    <div class="fiducials" aria-hidden="true"></div>
+    <canvas width="640" height="640" aria-label="Rotatable yellow knot"></canvas>
+    <input type="range" min="-180" max="180" value="0" aria-label="Rotate shape" title="Drag to rotate">
+    <span class="cross">+</span>
+    <button type="button" class="home" aria-label="Restore front view" title="Restore front view"><span data-symbol="rotate-ccw"></span></button>
+   </div>
+   <div class="tray" role="group" aria-label="Shape">
+    <button type="button" aria-pressed="true">Knot</button>
+    <button type="button" aria-pressed="false">Coil</button>
+    <button type="button" aria-pressed="false">Bloom</button>
+   </div>
+  </section>
+  <section class="colors" aria-label="Material swatches">
+   <div class="flhead"><h2>Finish</h2><span class="name" aria-live="polite">Citron</span></div>
+   <div class="cradle" role="group" aria-label="Finish">
+    <button type="button" aria-label="Citron" aria-pressed="true"><b></b></button>
+    <button type="button" aria-label="Peony" aria-pressed="false"><b></b></button>
+    <button type="button" aria-label="Glacier" aria-pressed="false"><b></b></button>
+    <button type="button" aria-label="Graphite" aria-pressed="false"><b></b></button>
+   </div>
+  </section>
+  <section class="lamp" aria-label="Light position">
+   <div class="flhead"><h2>Light position</h2><output class="coords"></output></div>
+   <div class="metal">
+    <div class="pad">
+     <div class="halo"></div><div class="axis"></div><div class="hairs"></div>
+     <div class="point"></div>
+     <input type="range" min="-100" max="100" aria-label="Light horizontal position">
+     <input type="range" min="-100" max="100" aria-label="Light vertical position">
+    </div>
+   </div>
+  </section>
+ </div>
+</div>
+</div>
+<div class="experiment" hidden><div id="cmdawn" class="instrument">
+ <div class="solar">
+  <section class="clock" aria-label="Time dial">
+   <div class="wheel">
+    <div class="face">
+     <svg class="ticks" viewBox="-150 -150 300 300" aria-hidden="true"></svg>
+     <span class="digit">12</span><span class="digit">18</span><span class="digit">00</span><span class="digit">06</span>
+     <div class="time"><output>17:30</output><span>Evening</span></div>
+     <div class="needle"></div><b class="pin"></b>
+    </div>
+    <input type="range" aria-label="Scene time in 15 minute steps" min="0" max="95" value="70">
+   </div>
+  </section>
+  <section class="view" aria-label="Landscape lighting">
+   <canvas width="880" height="680" aria-label="Mountain lake at sunset"></canvas>
+   <div class="presets" role="group" aria-label="Time of day">
+    <button><span data-symbol="sunrise"></span>Dawn</button><button><span data-symbol="sun"></span>Noon</button><button><span data-symbol="sunset"></span>Dusk</button><button><span data-symbol="moon"></span>Night</button>
+   </div>
+  </section>
+ </div>
+</div>
+</div>
+<div class="experiment" hidden><div id="budgrid" class="instrument">
+ <div class="press">
+  <section class="mat" aria-label="Tile rotations"><div class="tiles"></div></section>
+  <section class="pressbody" aria-label="Pattern controls">
+   <div class="cap"><h2>Stamp</h2><output>Orbit</output></div>
+   <div class="stamps" role="group" aria-label="Stamp shape"></div>
+   <div class="cap"><h2>Pigment</h2><output>Orange</output></div>
+   <div class="paints" role="group" aria-label="Pigment"></div>
+   <div class="action"><button class="mix"><span data-symbol="dices"></span>Shuffle tiles</button><button class="undo" aria-label="Restore pattern" title="Restore pattern"><span data-symbol="rotate-ccw"></span></button></div>
+  </section>
+ </div>
+</div>
+</div>
+<div class="experiment" hidden><div id="ml26" class="instrument">
+ <div class="motion">
+  <section class="curve-device" aria-label="Bézier curve editor">
+   <div class="read">
+    <div class="plot">
+     <svg class="envelope" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="mlshade" x2="0" y2="1"><stop stop-color="#abc3dd" stop-opacity=".19"/><stop offset="1" stop-color="#9fb8ce" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 0H300V200H0ZM75 0V200M150 0V200M225 0V200M0 50H300M0 100H300M0 150H300" stroke="#dbeaff24" stroke-width="1" fill="none"/>
+      <path class="area" fill="url(#mlshade)"/>
+      <path class="arms" stroke="#c0c6cd" stroke-width="1.6" fill="none"/>
+      <path class="path" fill="none" stroke="#fbfaf4" stroke-linecap="round" stroke-width="3.5"/>
+      <path class="scan" fill="none" stroke="#ff6049" stroke-width="1.5" stroke-dasharray="4 3"/>
+     </svg>
+     <i class="pin first"></i><i class="pin last"></i>
+     <button class="knuckle" aria-label="First curve handle, use arrow keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"></button>
+     <button class="knuckle end" aria-label="Second curve handle, use arrow keys" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"></button>
+     <i class="progress-dot"></i>
+    </div>
+    <div class="pairs"><span></span><span></span></div>
+   </div>
+  </section>
+  <section class="bank" aria-label="Easing keys">
+   <div class="mlhead"><h2>Easing</h2><output aria-live="polite">Smooth</output></div>
+   <div class="seat">
+    <button type="button" aria-pressed="true"><svg viewBox="0 0 56 32"><path d="M3 29C31 29 25 3 53 3"/></svg>Smooth</button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 56 32"><path d="M3 29L53 3"/></svg>Linear</button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 56 32"><path d="M3 29Q40 29 53 3"/></svg>Ease in</button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 56 32"><path d="M3 29Q16 3 53 3"/></svg>Ease out</button>
+   </div>
+  </section>
+  <section class="race" aria-label="Motion preview">
+   <div class="loop"><div class="runway"><i class="traveler"></i></div></div>
+   <div class="mlfoot">
+    <div class="formula" role="status"></div>
+    <div class="commands">
+     <label><select aria-label="Duration"><option value="500">0.5 s</option><option value="1000" selected>1.0 s</option><option value="2000">2.0 s</option><option value="3000">3.0 s</option></select><span data-symbol="chevron-down"></span></label>
+     <button class="go" type="button"><i></i>Preview</button>
+    </div>
+   </div>
+  </section>
+ </div>
+</div>
+</div>
+<div class="experiment" hidden><div class="instrument" id="cmf-slide">
+ <div class="console">
+  <section class="deck" aria-label="Slide puzzle">
+   <div class="hud"><span class="level">BOARD 01</span><output aria-live="polite"></output></div>
+   <div class="board">
+    <div class="cells"></div><div class="ball"></div>
+    <button class="next" hidden></button>
+   </div>
+  </section>
+  <section class="remote" aria-label="Directional pad">
+   <div class="ring"><div class="pad" role="group" aria-label="Slide direction">
+    <button aria-label="Slide up"><span data-symbol="chevron-up"></span></button>
+    <button aria-label="Slide right"><span data-symbol="chevron-right"></span></button>
+    <button aria-label="Slide down"><span data-symbol="chevron-down"></span></button>
+    <button aria-label="Slide left"><span data-symbol="chevron-left"></span></button>
+    <div class="grille"></div>
+   </div></div>
+   <div class="lip" aria-label="Correction keys">
+    <button class="undo" aria-label="Undo move"><span><span data-symbol="undo-2"></span></span>Undo</button>
+    <button class="restart" aria-label="Restart board"><span><span data-symbol="rotate-ccw"></span></span>Restart</button>
+   </div>
+  </section>
+ </div>
+</div>
+</div></div></div>
+   </div>
+ </section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img width="32" alt="" src="mark.svg">leng</a><span>Design studies inspired by Nothing &amp; CMF</span><a href="#top">Back to top</a></footer>
+<dialog aria-labelledby="inspectTitle"><div class="dialoghead"><h3 id="inspectTitle"></h3><button data-i="close" aria-label="Close"></button></div><div class="enlarged"></div><p></p></dialog>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const key=location.hash.slice(1)
+ const examples={'terrain':[0,0],'orbit':[0,1],'ink':[0,2],'camera':[1,0],'form':[2,0],'daylight':[2,1],'pattern':[2,2],'motion':[2,3]}
+ if(!Object.hasOwn(examples,key))return
+ const [bank,item]=examples[key]
+ document.querySelector('#banks').children[bank].click()
+ document.querySelector('#labtabs').children[item].click()
+ document.querySelector('#playground').scrollIntoView({behavior:'instant'})
+})
+</script></body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leng Design"
+  short_description: "Design tactile environments for UI, 3D and Bevy"
+  default_prompt: "Use $leng-design to show me three tactile design directions for this project."
